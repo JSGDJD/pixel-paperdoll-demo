@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2D 像素纸娃娃换装 & 测试场景 (H5)</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 2D Pixel Game Stage -->
+    <div id="stageWrap">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- In-Game Minimal Tactical HUD -->
+      <div id="hud" class="hud hidden">
+        <div class="hud-top">
+          <div class="hud-card">
+            <div class="hud-title" id="hudCharName">男性干员 (OPERATOR-M01)</div>
+            <div class="hud-meta" id="hudCharMeta">♂ 纸娃娃实时合成 · → 向右 · 12帧呼吸待机</div>
+          </div>
+          <div class="hud-actions">
+            <button class="btn" id="btnSwapInGame">⇄ 快速切换男女 (R)</button>
+            <button class="btn btn-primary" id="btnBackSelect">↩ 返回换装选人</button>
+          </div>
+        </div>
+        <div class="hud-bottom">
+          <div class="hud-hint">
+            <b>点击地面</b> 近距短跳 / 远距大跳 · <b>WASD / 方向键</b> 轻按短跳 / 长按或 <b>Shift</b> 大跳 · <b>R</b> 切换男女 · <b>ESC</b> 返回换装
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Character Selection & Live Paper-Doll Dress-Up Overlay -->
+    <div id="selectOverlay">
+      <div class="creator-shell">
+        <div class="creator-header">
+          <div class="header-left">
+            <span class="select-badge">H5 PAPER-DOLL SYSTEM · 8-LAYER LIVE</span>
+            <h1>角色选择与纸娃娃实时换装</h1>
+          </div>
+          <div class="header-sub">选择性别后，右侧实时替换 <b>头发 · 眼睛 · 体型 · 手臂 · 腿部</b>，带入 2D 场景游玩</div>
+        </div>
+
+        <div class="creator-body">
+          <!-- LEFT COLUMN: Gender Switch + Live Animated Preview -->
+          <div class="left-panel">
+            <div class="gender-switch" role="tablist">
+              <button class="gender-btn selected" id="btnGenderMale" type="button">
+                <span class="g-icon">♂</span>
+                <span>男性角色</span>
+              </button>
+              <button class="gender-btn" id="btnGenderFemale" type="button">
+                <span class="g-icon">♀</span>
+                <span>女性角色</span>
+              </button>
+            </div>
+
+            <div class="main-preview-stage">
+              <div class="stage-corner-tag" id="previewCodeTag">OPERATOR-M01 · 32×48</div>
+              <div class="stage-theme-tag hidden" id="previewThemeTag"></div>
+              <canvas id="mainPreviewCanvas" class="preview-canvas" width="240" height="304"></canvas>
+              <div class="pedestal-bar" id="pedestalBar" role="radiogroup" aria-label="选择展台底座"></div>
+            </div>
+
+            <div class="preview-tools">
+              <button class="btn btn-sm" id="btnFlipPreview" type="button">⇄ 朝向：向右</button>
+              <button class="btn btn-sm" id="btnRandomize" type="button">🎲 随机搭配</button>
+              <button class="btn btn-sm" id="btnResetParts" type="button">↺ 重置默认</button>
+            </div>
+
+            <button class="btn btn-primary enter-btn" id="btnEnter" type="button">
+              进入 2D 测试场景 →
+            </button>
+          </div>
+
+          <!-- RIGHT COLUMN: Synchronized 5-Part Wardrobe Panel -->
+          <div class="right-panel">
+            <div class="wardrobe-top">
+              <div class="wardrobe-title" id="wardrobeTitle">♂ 男性部位自定义</div>
+              <div class="wardrobe-count" id="wardrobeCount">共 5 大分离部位 · 实时同步</div>
+            </div>
+
+            <!-- 5 Category Tabs -->
+            <div class="cat-tabs" id="catTabs" role="tablist"></div>
+
+            <!-- Live Pixel-Art Color Dye Bar (Hair / Eyes / Skin) -->
+            <div class="dye-bar" id="dyeBar"></div>
+
+            <!-- Sub-Group Filter Pills (for 60-item Hair & Eyes categories) -->
+            <div class="sub-filters hidden" id="subFilters"></div>
+
+            <!-- Options Grid / Body Sliders for Active Category -->
+            <div class="options-scroll">
+              <div class="options-grid" id="optionsGrid"></div>
+            </div>
+
+            <!-- Equipped Summary Strip (5 slots clickable) -->
+            <div class="equipped-strip" id="equippedStrip"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./paperdoll_assets.js"></script>
+  <script src="./pedestal_assets.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
